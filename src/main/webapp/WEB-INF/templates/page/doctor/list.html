@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+                xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8">
+    <title>Doctor List</title>
+</head>
+<body>
+    <h2>Danh sách bác sĩ</h2>
+    <div th:if="${message}">
+        <span th:text="${message}"></span>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Doctor Name</th>
+                <th>Specialty</th>
+                <th>Phone</th>
+                <th>Address</th>
+                <th>Avatar</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="d : ${doctors}">
+                <td th:text="${d.id}"></td>
+                <td th:text="${d.doctorName}"></td>
+                <td th:text="${d.specialty}"></td>
+                <td th:text="${d.phone}"></td>
+                <td th:text="${d.address}"></td>
+                <td>
+                    <img th:src="${d.avatar}" alt="avatar">
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>
